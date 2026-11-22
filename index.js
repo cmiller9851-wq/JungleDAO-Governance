@@ -35,19 +35,21 @@ class Proposal {
   }
 }
 
-// Example usage
-const demoProposal = new Proposal(
-  1,
-  'Transfer 100 tokens to treasury',
-  () => console.log('🪙 Treasury funded!')
-);
-
-// Simulate voting (weights could be token balances)
-demoProposal.vote(3, true);   // 3 votes for
-demoProposal.vote(1, false); // 1 vote against
-
-// Close voting and act
-demoProposal.finalize();
-
 // Export for external modules
 module.exports = { Proposal };
+
+// Run the in-memory example only when this file is invoked directly.
+if (require.main === module) {
+  const demoProposal = new Proposal(
+    1,
+    'Transfer 100 tokens to treasury',
+    () => console.log('🪙 Treasury funded!')
+  );
+
+  // Simulate voting (weights could be token balances)
+  demoProposal.vote(3, true);   // 3 votes for
+  demoProposal.vote(1, false); // 1 vote against
+
+  // Close voting and act
+  demoProposal.finalize();
+}
