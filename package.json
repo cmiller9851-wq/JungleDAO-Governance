@@ -1,14 +1,23 @@
 {
   "name": "jungle-dao",
   "version": "0.1.0",
-  "description": "Lightweight DAO framework for on‑chain governance",
+  "description": "Lightweight DAO framework for on\u2011chain governance",
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",
-    "test": "echo \"No tests yet\""
+    "test": "node test/proposal.test.js && hardhat test test/treasury.test.js"
   },
-  "keywords": ["dao", "governance", "blockchain"],
+  "keywords": [
+    "dao",
+    "governance",
+    "blockchain"
+  ],
   "author": "Cory Miller <cory.miller@example.com>",
   "license": "Apache-2.0",
-  "dependencies": {}
+  "dependencies": {},
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.0"
+  }
 }

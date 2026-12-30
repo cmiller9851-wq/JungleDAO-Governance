@@ -22,11 +22,13 @@ contract Proposal {
     event ProposalExecuted(uint256 indexed id, bool passed);
 
     constructor(address _voting, address _treasury) {
+        require(_voting != address(0) && _treasury != address(0), "zero address");
         voting = TokenWeightedVoting(_voting);
-        treasury = Treasury(_treasury);
+        treasury = Treasury(payable(_treasury));
     }
 
     function create(string calldata json, uint256 votingPeriod) external {
+        require(votingPeriod > 0, "voting period required");
         uint256 id = nextId++;
         proposals[id] = Data({
             id: id,
@@ -39,16 +41,15 @@ contract Proposal {
     }
 
     function execute(uint256 id) external {
+        require(id < nextId, "no proposal");
         Data storage p = proposals[id];
         require(block.timestamp > p.end, "Voting still open");
         require(!p.executed, "Already executed");
 
         bool passed = voting.isPassed(id);
-        if (passed) {
-            // Decode the JSON payload off‑chain and call treasury accordingly.
-            // For demo we just forward any ETH held by this contract.
-            treasury.releaseFunds(address(this).balance);
-        }
+        // A passed vote never moves treasury funds by itself: recipient/amount
+        // are not decoded from JSON on-chain. Treasury owners must separately
+        // propose/approve/execute with an explicit recipient (multisig threshold).
         p.executed = true;
         emit ProposalExecuted(id, passed);
     }
