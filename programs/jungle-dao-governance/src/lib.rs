@@ -24,13 +24,9 @@ pub mod jungle_dao_governance {
             GovernanceError::TimelockNotExpired
         );
 
-        // 2. Logic to execute a generic instruction
-        // In a real-world beefed up version, we'd use the stored instruction data
-        // For this commit, we transition the state to prevent double-execution
-        proposal.status = ProposalStatus::Executed;
-
-        msg!("Proposal {} has been successfully executed.", proposal.key());
-        Ok(())
+        // Generic instruction execution is not implemented. Do not report success
+        // or consume the proposal until an action can actually be performed.
+        err!(GovernanceError::ExecutionNotImplemented)
     }
 }
 
@@ -67,4 +63,6 @@ pub enum GovernanceError {
     TimelockNotExpired,
     #[msg("This proposal is not in a valid state for execution.")]
     InvalidStatus,
+    #[msg("Proposal instruction execution is not implemented.")]
+    ExecutionNotImplemented,
 }
